@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="container">
+  <h1>Initialization complete!</h1>
+  <div class="vertical-barrier"></div>
+  <h2>You now need to enable authorization in keycloak.</h2>
+  <div class="container">
+    <ul>
+      <li>Go to keycloak (<a target=”_blank” href="http://127.0.0.1:8083">127.0.0.1:8083</a>)</li>
+      <li>Log in with username: <code>{{admin_user}}</code> and password: <code>{{admin_password}}</code></li>
+      <li>In the reportnet realm go to Clients -> Reportnet</li>
+      <li>Enable "<code>Authorization Enabled</code>" and press Save.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,284 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 16px;
+
+  --font-placeholder: Tahoma;
+
+  --max-content-width: 80rem;
+  --top-bar-height: 50px;
+  
+  /* font-weight: 500; */
+}
+
+body {
+  --c-bg-plain: hsl(0, 0%, 95%);
+  --c-bg-element: hsl(0, 0%, 90%);
+  --c-bg-focused-element: hsl();
+  --c-bg-menu-carusel:hsl(0, 0%, 85%);
+  --c-bg-menu-item: hsl(171, 3%, 50%);
+  --c-bg-menu-item-hover: hsl(164, 59%, 35%);
+  --c-bg-menu-item-focused: hsl(164, 59%, 35%);
+
+  --c-t-menu: hsl();
+  --c-t-menu-item: hsl(0, 0%, 90%);
+  --c-t-menu-item-focused: hsl();
+
+  --c-t-defaul: hsl(0, 0%, 0%);
+  --c-t-title:  hsl(0, 0%, 15%);
+  --c-t-header: hsl(0, 0%, 15%);
+  --c-t-plain:  hsl(0, 0%, 20%);
+  --c-t-muted:  hsl(0, 0%, 30%);
+
+  --c-t-input-text: hsl(202, 100%, 15%);
+
+  
+  --sh-shallow: 0 10px 16px 0 rgba(0,0,0,0.24);
+  --sh-deep: 0 20px 16px 0 rgba(0,0,0,0.24),0 16px 50px 0 rgba(0,0,0,0.19);
+
+  --b1-bg-default: hsla(224, 29%, 37%, 0);
+  --b1-bg-hover: var(--b1-t-default);
+  --b1-bg-click: hsl(224, 29%, 37%);
+  --b1-border: hsl(0, 0%, 46%);
+  --b1-bg-disabled: ;
+  --b1-t-default: hsl(0, 0%, 19%);
+  --b1-t-disabled: var(--c-t-muted);
+  --b1-shadow: var(--sh-shallow);
+
+  /* background-color: var(--c-bg-1-3s); */
+  background-color: var(--c-bg-plain);
+  padding-top: var(--top-bar-height);
+}
+
+
+/* Header */
+
+header {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  height: var(--top-bar-height);
+  width: 100%;
+  background-color: var(--c-bg-menu-carusel);
+  z-index: 1000;
+
+}
+
+
+nav {
+  max-width: var(--max-content-width);
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+nav>ul {
+
+  max-width: 40rem;
+  
+  list-style: none;
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+
+
+}
+
+a.nav-link {
+  color: var(--c-t-menu-item);
+  text-decoration: none;
+  padding: 0.5rem;
+
+  border-radius: .25rem;
+  background-color: hsl(164, 59%, 35%);
+  background-color: var(--c-bg-menu-item);
+}
+a.nav-link:hover {
+  background-color: var(--c-bg-menu-item-hover);
+}
+a.nav-link:active {
+  background-color: var(--c-bg-menu-item-focused);
+}
+
+/* Main */
+main {
+  display: flex;
+  justify-content: center;
+  background-color: var(--c-bg-plain);
+  width: 100%;
+  min-height: calc(100vh - var(--top-bar-height));
+}
+
+.content {
+  padding: 1rem;
+  max-width: var(--max-content-width);
+  width: 100%;
+  min-height: 100%;
+  /* height: 2100px; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  /* background: url(//unsplash.it/600/600); */
+  /* background-color: var(--sec-bg); */
+}
+
+.bg-color {
+  background-color: var(--c-bg-plain);
+}
+
+.container {
+  background-color: var(--c-bg-element);
+  padding: 1rem;
+  border-radius: .5rem;
+}
+
+h1.title {
+  color: var(--c-t-title);
+  text-align: center;
+}
+h2.header {
+  color: var(--c-t-header);
+  font-weight: 1000;
+  font-size: medium;
+}
+label {
+  color: var(--c-t-plain);
+}
+p.explanation {
+  color: var(--c-t-muted);
+  font-size: small;
+}
+
+div.vertical-barrier {
+  min-height: 1.5rem;
+}
+div.vertical-spacer {
+  min-height: 0.8rem;
+}
+
+div.align-right {
+  display: flex;
+  justify-content: right;
+}
+
+input {
+  
+  --checkbox-color:  hsl(0, 0%, 35%);
+  --checkbox-color-check:  hsl(0, 0%, 70%);
+
+  --border-color: var(--checkbox-color);
+  --padding-top-bot: 2px;
+  --padding-over: var(--padding-top-bot) 6px;
+
+  --text-size: 1.5rem;
+  --text-size-over: 0.75rem;
+  --text-size-notes: 0.75rem;
+
+  --text-weight: 500;
+  --text-weight-over: bold;
+  --text-font-placeholder: var(--font-placeholder);
+
+  --text-color-placeholder: var(--c-t-muted);
+  --text-color-title: var(--c-t-plain-2);
+  --text-color-error: var(--c-t-error);
+  --text-color-notes: var(--c-t-muted);
+
+  /* --checkbox-color: var(--c-bg-1-6s); */
+  /* --checkbox-color: hsl(0 0% 55%); */
+  /* --checkbox-color-check: var(--c-bg-1-2s); */
+  /* --checkbox-color-check: hsl(0, 0%, 24%); */
+}
+
+input[type=submit] {
+  width: 6rem;
+  height: 2rem;
+
+  background-color: var(--b1-bg-default);
+  color: var(--b1-t-default);
+  /* color: var(--c-t-plain);
+  background-color: var(--c-bg-1-1s); */
+
+  border: .1rem solid var(--b1-border);
+  border-radius: .25rem;
+}
+input[type=submit]:hover {
+  box-shadow: var(--b1-shadow);
+}
+input[type=submit]:active {
+  background-color: var(--b1-bg-click);
+}
+
+input[type=checkbox] {
+  position:relative;
+  --size: 1rem;
+  width: var(--size);
+  height: var(--size);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  appearance: none;
+  background-color: var(--checkbox-color);
+  border-radius: 0.1rem;
+}
+input[type=checkbox]:hover {
+  box-shadow: var(--sh-deep);
+}
+input[type=checkbox]::before {
+  content: '';
+  position: absolute;
+  width: 55%;
+  height: 55%;
+
+  display: none;
+
+  background-color: var(--checkbox-color-check);
+}
+input[type=checkbox]:checked::before {
+  display: block;
+}
+
+.form-field {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+
+input[type=text] {
+  width: 100%;
+  font-size: 1rem;
+
+  background-color: inherit;
+  border-style: none;
+
+  border-bottom: 2px solid var(--border-color);
+  padding: 0.25em;
+  color: var(--c-t-input-text);
+}
+input[type=text]:hover {
+  box-shadow: var(--sh-deep);
+}
+input[type=text]:focus {
+  outline: none;
+  box-shadow: 
+    /* 0 20px 16px 0 rgba(0,0,0,0.24), */
+    0 8px 10px 0 rgba(0,0,0,0.19);
+  /* background-color: var(--c-bg-1-4t); */
+}

@@ -1,0 +1,70 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="container">
+  <h1 class="title">Configurations</h1>
+
+  <form 
+    class="item-color"
+    action="" method="post" enctype="multipart/form-data"
+  >
+    <div class="vertical-barrier"></div>
+
+    <h2 class="header">Consul Initialization json (optional)</h2>
+    <div class="vertical-spacer"></div>
+    <label for="consul_json_init">File:</label>
+    <input type="file" name="consul_json_init" id="consul_json_init" />
+
+    <div class="vertical-spacer"></div>
+
+    <h2 class="header">Local paths for import and export</h2>
+    <div class="vertical-spacer"></div>
+
+    <label for="consul_init">Import local path (absolute).</label>
+    <p class="explanation">Make sure the path exists. It can be the same as the export. Examples:</p>
+    <p class="explanation">Windows: {{windows_import}}</p>
+    <p class="explanation">Linux: {{unix_import}}</p>
+    <input type="text" name="import_path" id="import_path" required>
+
+    <div class="vertical-spacer"></div>
+
+    <label for="consul_init">Export local path (absolute).</label>
+    <p class="explanation">Make sure the path exists. It can be the same as the import. Examples:</p>
+    <p class="explanation">Windows: {{windows_export}}</p>
+    <p class="explanation">Linux: {{unix_export}}</p>
+    <input type="text" name="export_path" id="export_path" required>
+
+    <div class="vertical-barrier"></div>
+    
+    <h2 class="header">Reportnet Admin User</h2>
+    <div class="vertical-spacer"></div>
+    <label for="consul_init">Username</label>
+    <input type="text" value="{{rn_un}}" name="rn_user" id="rn_user" required>
+
+    <div class="vertical-spacer"></div>
+
+    <label for="consul_init">Password</label>
+    <input type="text" value="{{rn_pw}}" name="rn_pass" id="rn_pass" required>
+    
+    <div class="vertical-barrier"></div>
+
+    <h2 class="header">Options</h2>
+    <div class="vertical-spacer"></div>
+    
+    <div class="form-field">
+      <input type="checkbox" name="consul_init" id="consul_init" checked>
+      <label for="consul_init">Initialize consul</label>
+    </div>
+    
+    <div class="form-field">
+      <input type="checkbox" name="update_user_if_exists" id="update_user_if_exists" checked>
+      <label for="update_user_if_exists">Update user info if it exists</label>
+    </div>
+    <div class="vertical-spacer"></div>
+
+    <div class="align-right">
+      <input type="submit" value="Do it">
+    </div>
+  </form>
+  
+</div>
+{% endblock %}
